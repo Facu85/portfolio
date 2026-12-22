@@ -220,6 +220,102 @@
       color: #ffffff;
     }
 
+    /* Estilos modernos para Skills por categoría */
+    .skills-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .skills-header h5 {
+      margin: 0;
+    }
+
+    .skills-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: #6c757d;
+    }
+
+    .skills-legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-color, #0078ff);
+      display: inline-block;
+    }
+
+    .skill-category-card {
+      height: 100%;
+      padding: 0.9rem 1rem;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .skill-category-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 120, 255, 0.3);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .skill-category-title {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--heading-color, #012970);
+    }
+
+    .skill-category-title i {
+      font-size: 0.95rem;
+      color: var(--accent-color, #0078ff);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #374151;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent-color, #0078ff);
+      color: var(--accent-color, #0078ff);
+    }
+
+    .skill-tag.primary {
+      font-weight: 600;
+      color: var(--accent-color, #0078ff);
+      background: rgba(0, 120, 255, 0.08);
+      background: color-mix(in srgb, var(--accent-color, #0078ff), transparent 90%);
+      border-color: rgba(0, 120, 255, 0.25);
+      border-color: color-mix(in srgb, var(--accent-color, #0078ff), transparent 72%);
+    }
+
   </style>
 
 </head>
@@ -276,57 +372,56 @@
               </div>
             </div>
 
-            <div class="skills-content skills-animation">
-              <h5>Skills</h5>
-              <div class="progress">
-                <span class="skill"><span>HTML</span> <i class="val">80%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
+            <div class="skills-content">
+              <div class="skills-header">
+                <h5>Skills</h5>
+                <span class="skills-legend"><span class="skills-legend-dot"></span> Especialidad principal</span>
               </div>
 
-              <div class="progress">
-                <span class="skill"><span>CSS</span> <i class="val">70%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <div class="skill-category-card">
+                    <div class="skill-category-title"><i class="bi bi-server"></i> Backend &amp; APIs</div>
+                    <div class="skill-tags">
+                      <span class="skill-tag primary">Python</span>
+                      <span class="skill-tag primary">Django</span>
+                      <span class="skill-tag">FastAPI</span>
+                      <span class="skill-tag"><i class="bi bi-shield-lock"></i> JWT</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              <div class="progress">
-                <span class="skill"><span>JavaScript</span> <i class="val">65%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="col-sm-6">
+                  <div class="skill-category-card">
+                    <div class="skill-category-title"><i class="bi bi-window"></i> Frontend</div>
+                    <div class="skill-tags">
+                      <span class="skill-tag">HTML</span>
+                      <span class="skill-tag">CSS</span>
+                      <span class="skill-tag">JavaScript</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              <div class="progress">
-                <span class="skill"><span>Python</span> <i class="val">85%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="col-sm-6">
+                  <div class="skill-category-card">
+                    <div class="skill-category-title"><i class="bi bi-database"></i> Datos &amp; DevOps</div>
+                    <div class="skill-tags">
+                      <span class="skill-tag primary">Modelado de Datos</span>
+                      <span class="skill-tag">Docker</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              
-              <div class="progress">
-                <span class="skill"><span>Django</span> <i class="val">85%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
 
-               <div class="progress">
-                <span class="skill"><span>Modelado de Datos</span> <i class="val">94%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="col-sm-6">
+                  <div class="skill-category-card">
+                    <div class="skill-category-title"><i class="bi bi-diagram-3"></i> Análisis</div>
+                    <div class="skill-tags">
+                      <span class="skill-tag primary">Análisis de Sistemas</span>
+                      <span class="skill-tag primary">Análisis Funcional</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <div class="progress">
-                <span class="skill"><span>Analisista de Sistemas / Funcional</span> <i class="val">94%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
-
             </div>
           </div>
 
@@ -389,33 +484,23 @@
               <h5>2023 - Presente</h5>
               <p><em>Freelance</em></p>
               <ul>
-                <li>2023 Sistema Pos (App de Escritorio) Minimercado Catriel y Caro .</li>
-                <li>2024 E-commerce Yerba Mate Amanecer.</li>
-                <li>2024 Landing page Indumentaria Cocoy.</li>
-                <li>2025 Guia Digital para la Provincia de Misiones contactos.net.ar.</li>
-                <li>2026 Fitness Gym, Sistema ERP(Enterprise Resource Planing), "Herramienta 
-                    modular escalable para la administración inteligente de gimnasios. Automatiza el 
-                    ciclo de vida completo del socio: desde el alta digital y la asignación de rutinas, 
-                    hasta el control de inventario y mantenimiento de maquinas y la apertura y cierre de caja diario. Una solución 
-                    robusta que transforma datos operativos en indicadores de rentabilidad (KPIs, Key Performance Indicators)." 
-                   </li>
+                <li><strong>2023:</strong> Sistema POS (App de Escritorio) para minimercado, solucionando problemas de stock, ventas, clientes y productos.</li>
                 <li>
-                  2026 Sistema de registros de expedientes para el area de RRHH, donde se da solucion a la carga, busquedas 
-                  y consulta de expedientes y documentos (Proyecto que se habia dejado de lado por el desarrollador anterior). 
+                  <strong>2024:</strong><br>
+                  <strong>E-commerce:</strong> Yerba Mate Amanecer.<br>
+                  <strong>Landing page:</strong> Indumentaria Cocoy.
                 </li>
+                <li><strong>2025:</strong> Guía Digital para la Provincia de Misiones (contactos.net.ar).</li>
                 <li>
-                  2026 Sistema de registros de informes para el area de seguridad donde se registran datos sensibles (consultar por privado para mas detalles).
+                  <strong>2026:</strong><br>
+                  <strong>Fitness Gym, Sistema ERP (Enterprise Resource Planning):</strong> "Herramienta modular escalable para la administración inteligente de gimnasios. Automatiza el ciclo de vida completo del socio: desde el alta digital y la asignación de rutinas, hasta el control de inventario, mantenimiento de máquinas y la apertura y cierre de caja diario. Una solución robusta que transforma datos operativos en indicadores de rentabilidad (KPIs, Key Performance Indicators)."<br>
+                  <strong>Sistema de registro de expedientes (RRHH):</strong> Solución para la carga, búsqueda y consulta de expedientes y documentos (proyecto que se había dejado de lado por el desarrollador anterior).<br>
+                  <strong>Sistema de registro de informes (Seguridad):</strong> Registro de datos sensibles para el área de seguridad (consultar por privado para más detalles).<br>
+                  <strong>Colaboración en sistema biométrico de reconocimiento facial:</strong> Desarrollo para el área de seguridad (consultar por privado para más detalles).<br>
+                  <strong>Web para Community Manager y Social Media:</strong> Solución para la agenda de citas.<br>
+                  <strong>Sistema de gestión de turnos para Peluquería/Barbería:</strong> Solución para agendas de turnos y servicios, proveedores, productos, caja y estilistas.<br>
+                  <strong>Sistema de gestión de turnos para Odontología (en desarrollo actualmente):</strong> Solución para agendas de turnos, planillas odontológicas y fichas médicas, gestionando pacientes, odontólogos, caja y obras sociales.
                 </li>
-                <li>
-                  2026 Colaboracion en sistema biometrico de reconocimiento facial, para el area de seguridad (consultar por privado para mas detalles).
-                </li>
-                <li>
-                  2026 En desarrollo actualmente web para Comunmunity manager y Social media, donde se da solucion a la agendas de citas. 
-                </li>
-                 <li>
-                  2026 En desarrollo actualmente, sistema de gestion de turnos para Peluqueria/Barberia, dando solucion a las agendas de turno y servicios. 
-                </li>
-                    
               </ul>
             </div>
           </div>
