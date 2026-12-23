@@ -316,6 +316,15 @@
       border-color: color-mix(in srgb, var(--accent-color, #0078ff), transparent 72%);
     }
 
+    /* Contador discreto de visitas */
+    .visit-counter {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
   </style>
 
 </head>
@@ -779,6 +788,12 @@
         <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
         <p style="color: #000;">Designed by <a href="https://bootstrapmade.com/" style="color: #000;">BootstrapMade</a></p>
       </div>
+      <div class="text-center mt-2">
+        <span id="visit-counter" class="visit-counter" aria-label="Contador de visitas">
+          <i class="bi bi-eye"></i>
+          <span id="visit-count"></span>
+        </span>
+      </div>
     </div>
   </footer>
 
@@ -830,6 +845,23 @@
       // Activar el botón presionado
       btn.classList.add('active');
     }
+
+    // Contador discreto de visitas
+    (async () => {
+      if (location.search.includes('no-contar=1')) localStorage.setItem('no_count', '1');
+      const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      const skip = isLocal || localStorage.getItem('no_count') || sessionStorage.getItem('counted');
+      const action = skip ? 'get' : 'hit';
+
+      try {
+        const res = await fetch(`https://abacus.jasoncameron.dev/${action}/facu85.github.io/portfolio-visits`);
+        if (!res.ok) return;
+        const { value } = await res.json();
+        if (!skip) sessionStorage.setItem('counted', '1');
+        document.getElementById('visit-count').textContent = `${value} ${value === 1 ? 'visita' : 'visitas'}`;
+        document.getElementById('visit-counter').style.display = 'inline-flex';
+      } catch {}
+    })();
   </script>
 
 </body>
