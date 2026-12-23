@@ -846,18 +846,18 @@
       btn.classList.add('active');
     }
 
-    // Contador discreto de visitas
+    // Contador discreto de visitas (1 por navegador, persiste al cerrar la pestaña)
     (async () => {
-      if (location.search.includes('no-contar=1')) localStorage.setItem('no_count', '1');
+      if (location.search.includes('no-contar=1')) localStorage.setItem('visited', '1');
       const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-      const skip = isLocal || localStorage.getItem('no_count') || sessionStorage.getItem('counted');
+      const skip = isLocal || localStorage.getItem('visited') || localStorage.getItem('no_count');
       const action = skip ? 'get' : 'hit';
 
       try {
-        const res = await fetch(`https://abacus.jasoncameron.dev/${action}/facu85.github.io/portfolio-visits`);
+        const res = await fetch(`https://abacus.jasoncameron.dev/${action}/facu85.github.io/portfolio-v2`);
         if (!res.ok) return;
         const { value } = await res.json();
-        if (!skip) sessionStorage.setItem('counted', '1');
+        if (!skip) localStorage.setItem('visited', '1');
         document.getElementById('visit-count').textContent = `${value} ${value === 1 ? 'visita' : 'visitas'}`;
         document.getElementById('visit-counter').style.display = 'inline-flex';
       } catch {}
